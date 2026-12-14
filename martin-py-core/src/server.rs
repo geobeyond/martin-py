@@ -84,15 +84,7 @@ impl TileServer {
             .build()
             .map_err(|e| MartinPyError::Runtime(e.to_string()))?;
 
-        let load = load_tile_manager(source);
-        let manager = if options.poll_directly {
-            // Only enter the runtime, so Tokio I/O, timers and spawned tasks still have one to
-            // register with, while the future itself is polled right here.
-            let _guard = rt.enter();
-            futures::executor::block_on(load)
-        } else {
-            rt.block_on(load)
-        }?;
+        let manager = rt.block_on(load_tile_manager(source))?;
         Ok(Self { manager, rt })
     }
 

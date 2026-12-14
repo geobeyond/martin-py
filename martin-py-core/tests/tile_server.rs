@@ -54,16 +54,6 @@ fn opens_from_a_file_and_from_memory_alike() {
 }
 
 #[test]
-fn poll_directly_loads_the_same_sources() {
-    let options = ServerOptions {
-        poll_directly: true,
-        ..ServerOptions::default()
-    };
-    let server = TileServer::open(&ConfigSource::yaml(geojson_yaml()), &options).unwrap();
-    assert_eq!(server.source_ids().len(), 2);
-}
-
-#[test]
 fn a_missing_config_file_is_a_config_error() {
     let result = TileServer::open(
         &ConfigSource::Path("/no/such/config.yaml".into()),
@@ -85,7 +75,6 @@ fn a_source_pointing_at_a_missing_file_is_a_config_error() {
 fn zero_worker_threads_is_invalid_input() {
     let options = ServerOptions {
         worker_threads: Some(0),
-        ..ServerOptions::default()
     };
     let result = TileServer::open(&ConfigSource::yaml(geojson_yaml()), &options);
     assert!(matches!(result, Err(MartinPyError::InvalidInput(_))));

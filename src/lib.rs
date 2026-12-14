@@ -121,10 +121,7 @@ impl TileServer {
                 ));
             }
         };
-        let options = ServerOptions {
-            worker_threads,
-            ..ServerOptions::from_env()
-        };
+        let options = ServerOptions { worker_threads };
         // Loading may open files, databases and remote object stores: don't hold the GIL.
         let inner = py
             .detach(|| martin_py_core::TileServer::open(&source, &options))

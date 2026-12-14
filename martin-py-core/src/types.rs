@@ -46,26 +46,6 @@ impl From<PathBuf> for ConfigSource {
 pub struct ServerOptions {
     /// Worker threads of the server's Tokio runtime; `None` uses Tokio's default (one per core).
     pub worker_threads: Option<usize>,
-    /// Poll the config load on the calling thread instead of through `Runtime::block_on`.
-    ///
-    /// A debugging aid: a debugger stepping through source resolution stays on the calling
-    /// thread instead of disappearing into Tokio's scheduler. See [`ServerOptions::from_env`].
-    pub poll_directly: bool,
-}
-
-/// Set to anything but empty or `0` to enable [`ServerOptions::poll_directly`].
-pub const POLL_DIRECTLY_ENV: &str = "MARTIN_PY_POLL_DIRECTLY";
-
-impl ServerOptions {
-    /// Defaults, with `poll_directly` taken from the `MARTIN_PY_POLL_DIRECTLY` env var.
-    #[must_use]
-    pub fn from_env() -> Self {
-        Self {
-            poll_directly: std::env::var(POLL_DIRECTLY_ENV)
-                .is_ok_and(|value| !value.is_empty() && value != "0"),
-            ..Self::default()
-        }
-    }
 }
 
 /// One tile, as the `/{source_ids}/{z}/{x}/{y}` endpoint would send it.

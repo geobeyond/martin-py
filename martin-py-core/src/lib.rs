@@ -18,4 +18,4 @@ mod types;
 
 pub use error::{MartinPyError, Result};
 pub use server::{TileServer, load_tile_manager};
-pub use types::{ConfigSource, POLL_DIRECTLY_ENV, ServerOptions, Tile, TileCoord, TileData};
+pub use types::{ConfigSource, ServerOptions, Tile, TileCoord, TileData};

@@ -19,7 +19,6 @@ postgres = ["martin/postgres"]
 cog = ["martin/cog"]
 
 [dependencies]
-futures = "0.3"
 martin.workspace = true
 martin-tile-utils.workspace = true
 serde_json = "1"
@@ -27,6 +26,7 @@ thiserror = "2"
 tokio = { version = "1", features = ["rt-multi-thread"] }
 
 [dev-dependencies]
+futures = "0.3"
 tempfile = "3"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
