@@ -115,6 +115,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      # Before the wheel: on Linux the wheel is built in a container as root, which would leave
+      # dist/ owned by root, and this step (which runs on the runner, as its own user) could not
+      # write into it
+      - name: "Build sdist"
+        if: ${{ matrix.build_sdist }}
+        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
+        with:
+          maturin-version: "v1.16.0"
+          command: sdist
+          args: --out dist
+
       - name: "Build release wheel"
         # generous: compiles DuckDB from source, slowest on Windows
         timeout-minutes: 90
@@ -124,14 +135,6 @@ jobs:
           manylinux: ${{ matrix.manylinux }}
           sccache: ${{ runner.os == 'Linux' }}
           args: --release --locked --out dist --features postgres,mbtiles
-
-      - name: "Build sdist"
-        if: ${{ matrix.build_sdist }}
-        uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1.51.0
-        with:
-          maturin-version: "v1.16.0"
-          command: sdist
-          args: --out dist
 
       - name: "Check the wheel imports"
         run: |
