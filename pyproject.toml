@@ -15,19 +15,34 @@ name = "martin-py"
 dynamic = ["version"]
 description = "Serve Martin tile sources (PMTiles, GeoJSON, DuckDB/GeoParquet, ...) in-process from Python"
 readme = "README.md"
-license = "MIT OR Apache-2.0"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Luigi Pirelli", email = "luigi.pirelli@geobeyond.it" }
 ]
 requires-python = ">=3.11"
 dependencies = []
+keywords = ["martin", "tiles", "vector-tiles", "mvt", "pmtiles", "geoparquet", "gis"]
 classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
     "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Typing :: Typed",
 ]
 
 [project.urls]
 Repository = "https://github.com/geobeyond/martin-py"
+Changelog = "https://github.com/geobeyond/martin-py/blob/main/CHANGELOG.md"
+Issues = "https://github.com/geobeyond/martin-py/issues"
 Martin = "https://github.com/geobeyond/martin/tree/main"
 
 [dependency-groups]

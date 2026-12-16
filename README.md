@@ -37,6 +37,33 @@ Errors are subclasses of `martin_py.MartinError`: `ConfigError`, `UnknownSourceE
 `TileRequestError` (a 4xx in Martin's terms) and `TileFetchError` (a 5xx). An impossible
 `z/x/y` raises `ValueError`.
 
+## Installation
+
+martin-py is published on [PyPI](https://pypi.org/project/martin-py/):
+
+```shell
+uv add martin-py
+```
+
+```shell
+pip install martin-py
+```
+
+Prebuilt wheels are available for CPython 3.11 and newer on Linux x86_64 and ARM64 (glibc 2.28 or
+newer), macOS (Apple Silicon and Intel, 11.0 or newer) and Windows x86_64. They are built with the
+`pmtiles`, `processing` (GeoJSON), `duckdb`, `postgres` and `mbtiles` source kinds. The same wheels
+are also attached to each [GitHub release](https://github.com/geobeyond/martin-py/releases).
+
+## Releasing
+
+1. Bump `version` in `[workspace.package]` of `Cargo.toml` and update `CHANGELOG.md`.
+2. Push a `v<version>` tag, e.g. `v0.1.3`. `.github/workflows/release.yml` runs the CI, checks
+   that the tag matches the built version and that every platform was built, publishes to PyPI
+   and then creates the GitHub release.
+
+PyPI never accepts the same version twice, even after deleting it: fix a bad release with a new
+version.
+
 ## Layout
 
 The layout follows the example structure as from [mapli](https://github.com/geobeyond/mapli):
